@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>New Year’s Eve Chalet 2026</title>
+<title>NYE Wholesome Chalet🎅🏻☃️🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥂</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 :root{
@@ -20,7 +21,16 @@ h1,h2,h3,summary{font-family:"Fraunces",Georgia,serif}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px}
-.hero{background:linear-gradient(180deg,#1b0e07 0,#3d2214 55%,#7a4222 100%);color:var(--hero-ink);padding:84px 0 210px;position:relative;overflow:hidden;text-align:center}.scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:200px;display:block}.glow{animation:flick 3.5s ease-in-out infinite}@keyframes flick{50%{opacity:.75}}
+[hidden]{display:none!important}
+main{min-height:60vh}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#2a160d;display:flex;justify-content:center;gap:4px;overflow-x:auto;padding:0 10px;border-bottom:1px solid rgba(240,197,101,.35)}
+.tabs a{flex:none;padding:15px 18px;color:#fbefdc;text-decoration:none;font-family:"Fraunces",Georgia,serif;font-weight:500;border-bottom:3px solid transparent}
+.tabs a:hover{color:#f0c565}
+.tabs a[aria-current="page"]{color:#f0c565;border-bottom-color:#f0c565}
+.hero{background:linear-gradient(180deg,#1b0e07 0,#3d2214 55%,#7a4222 100%);color:var(--hero-ink);padding:84px 0 210px;position:relative;overflow:hidden;text-align:center}
+.scene{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:200px;display:block}
+.glow{animation:flick 3.5s ease-in-out infinite}
+@keyframes flick{50%{opacity:.75}}
 .snow{position:absolute;inset:0;pointer-events:none}
 .snow i{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(120vh) translateX(30px)}}
@@ -45,6 +55,9 @@ h2::after{content:"";display:block;width:64px;height:4px;margin-top:12px;backgro
 .box h3{margin:0 0 6px;font-size:1.15rem}
 .box p,.box ul{margin:0;color:var(--muted)}
 .box ul{padding-left:1.1em}
+a.box{display:block;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.box:hover{border-color:var(--gold);transform:translateY(-2px)}
+a.box h3::after{content:" →";color:var(--gold)}
 .tag{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .tag li{background:var(--surface);border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:.95rem}
 .note{border-left:4px solid var(--gold);padding:10px 16px;margin:22px 0 0;background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}
@@ -64,11 +77,15 @@ details p{margin:0 0 18px;color:var(--muted)}
 #reveal{display:none;padding:14px 18px;border:1px dashed #f0c565;border-radius:10px}
 #reveal.on{display:block}
 footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fraunces",serif;font-style:italic;font-size:1.2rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snow{display:none}.glow{animation:none}summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snow{display:none}.glow{animation:none}summary::after{transition:none}a.box{transition:none}a.box:hover{transform:none}}
 </style>
 </head>
 <body>
-<header class="hero">
+<nav class="tabs" id="tabs" aria-label="Site sections">
+  <a href="#home" data-tab="home">Home</a><a href="#chalet" data-tab="chalet">Chalet</a><a href="#menu" data-tab="menu">Menu</a><a href="#rules" data-tab="rules">Rules</a><a href="#faq" data-tab="faq">FAQ</a>
+</nav>
+
+<header class="hero" data-view="home">
   <div class="snow" id="snow" aria-hidden="true"></div>
   <svg class="scene" viewBox="0 0 900 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path d="M0 120 L120 88 L260 118 L400 78 L560 115 L700 92 L900 120 V160 H0Z" fill="#5a3220"/>
@@ -102,7 +119,17 @@ footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fra
 </header>
 
 <main class="wrap">
-  <section id="plan">
+  <section id="explore" data-view="home">
+    <h2>Explore the site</h2>
+    <div class="grid">
+      <a class="box" href="#chalet"><h3>The chalet</h3><p>Rooms, beds, hot tub, fireplace and everything else about the place.</p></a>
+      <a class="box" href="#menu"><h3>The menu</h3><p>Meal ideas for the weekend, adapted to what everyone likes.</p></a>
+      <a class="box" href="#rules"><h3>House rules</h3><p>A few simple rules to keep the chalet great for everyone.</p></a>
+      <a class="box" href="#faq"><h3>FAQ</h3><p>Answers to the most common questions.</p></a>
+    </div>
+  </section>
+
+  <section id="plan" data-view="home">
     <h2>The plan</h2>
     <p class="lead">Two nights in the Laurentians. Arrive Thursday evening, count down to midnight that night with a hot tub, a fireplace and a lake out front, and ease into New Year’s Day and Saturday.</p>
     <div class="grid">
@@ -112,7 +139,30 @@ footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fra
     </div>
   </section>
 
-  <section id="stay">
+  <section id="rsvp" data-view="home">
+    <div class="rsvp">
+      <h2>How to RSVP</h2>
+      <p>Your spot is confirmed once your payment is in. Deadline: <strong>Tuesday, December 8</strong>.</p>
+      <ol>
+        <li>Send <strong>$175</strong> by Interac e-Transfer to <span class="email">mariana.8080@hotmail.com</span>.</li>
+        <li>Mark yourself as going on Partiful so we have a head count.</li>
+      </ol>
+      <div class="btns" style="justify-content:flex-start">
+        <a class="btn" href="https://partiful.com/e/KKrMaGLZq2n8s1UfdN1s?c=dZ-QcBzy" target="_blank" rel="noopener">RSVP on Partiful to receive live updates</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-view="home">
+    <div class="contact">
+      <h2>Any questions?</h2>
+      <p>You can reach out to me, with one condition: <strong>read this whole website first.</strong> I won’t answer anything that is already covered here, and I won’t answer questions from anyone who hasn’t read it all, including the FAQ tab that should cover most details.</p>
+      <label><input type="checkbox" id="read"><span>I’ve read the whole website and my question isn’t answered on it.</span></label>
+      <div id="reveal">Reach me by call, text, or WhatsApp: <span class="email">+1 (438)346-5218</span></div>
+    </div>
+  </section>
+
+  <section id="stay" data-view="chalet">
     <h2>The chalet</h2>
     <p class="lead">The chalet is in La Minerve, facing Lac-Labelle. Three levels, lake views from the terrace, and the lake itself is just across the road.</p>
     <ul class="tag">
@@ -130,7 +180,7 @@ footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fra
     </div>
   </section>
 
-  <section id="menu">
+  <section id="menu" data-view="menu">
     <h2>The menu</h2>
     <p class="lead">Here are some ideas to give you a taste. Nothing is locked in, and we can adapt it to what everyone likes and to any dietary needs.</p>
     <div class="grid">
@@ -144,30 +194,29 @@ footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fra
     <p class="note">Vegetarian, vegan, gluten-free, allergies or just picky? Tell us on Partiful when you RSVP and we’ll plan around it. Groceries are split among everyone, and the BBQ isn’t available in winter, so it’s all indoor cooking.</p>
   </section>
 
-  <section id="rsvp">
-    <div class="rsvp">
-      <h2>How to RSVP</h2>
-      <p>Your spot is confirmed once your payment is in. Deadline: <strong>Tuesday, December 8</strong>.</p>
-      <ol>
-        <li>Send <strong>$175</strong> by Interac e-Transfer to <span class="email">mariana.8080@hotmail.com</span>.</li>
-        <li>Mark yourself as going on Partiful so we have a head count.</li>
-      </ol>
-      <div class="btns" style="justify-content:flex-start">
-        <a class="btn" href="https://partiful.com/e/KKrMaGLZq2n8s1UfdN1s?c=dZ-QcBzy" target="_blank" rel="noopener">RSVP on Partiful to receive live updates</a>
-      </div>
+  <section id="rules" data-view="rules">
+    <h2>House rules</h2>
+    <p class="lead">A few simple rules so everyone has a great weekend and we leave the chalet in good shape.</p>
+    <div class="grid">
+      <div class="box"><h3>Respect the space</h3><ul><li>Keep the place tidy</li><li>Respect quiet hours and the neighbours</li><li>Everyone helps clean before check out</li></ul></div>
+      <div class="box"><h3>No smoking</h3><ul><li>No smoking indoors</li><li>No smoking in the jacuzzi, so cigarette ashes don’t end up in the water</li></ul></div>
+      <div class="box"><h3>Fire pit</h3><ul><li>Use follows weather and local fire restrictions</li><li>Never leave it unattended</li></ul></div>
+      <div class="box"><h3>Lake safety</h3><ul><li>Check ice conditions yourself</li><li>Nobody goes on the ice without being sure it is safe</li></ul></div>
+      <div class="box"><h3>Guests and pets</h3><ul><li>Maximum of 8 guests, no exceptions</li><li>Plus ones and pets need approval first</li></ul></div>
+      <div class="box"><h3>Stay safe</h3><ul><li>Don’t drink and drive</li><li>Plan a designated driver for any outings</li></ul></div>
     </div>
+    <p class="note">Check in is Thursday, Dec 31 at 4:00 PM and check out is Saturday, Jan 2 at 11:00 AM. Please stick to these times.</p>
+    <h2 style="margin-top:56px">Sharing tasks</h2>
+    <p class="lead">Nobody is the chalet’s staff. A little help and proactivity from everyone keeps the weekend relaxed and the cleanup quick.</p>
+    <div class="grid">
+      <div class="box"><h3>Cooking</h3><ul><li>Everyone pitches in: chopping, cooking or setting the table</li><li>Whoever cooks a meal doesn’t clean up after it</li></ul></div>
+      <div class="box"><h3>Dishes</h3><ul><li>Rinse your own plate and glass</li><li>Dishes get done at a reasonable time</li><li>Load and run the dishwasher before bed</li></ul></div>
+      <div class="box"><h3>Garbage and recycling</h3><ul><li>Take out the bins when they’re full</li><li>Sort recycling properly (if applicable)</li></ul></div>
+      <div class="box"><h3>Hot tub and fire</h3><ul><li>Close the hot tub cover when you’re done</li><li>Make sure the fire is out before bed</li></ul></div>
+      <div class="box"><h3>Check out day</h3><ul><li>Strip your bed and gather your towels</li><li>Empty the fridge and wipe the counters</li><li>Final walk through together before 11:00 AM</li></ul></div>
   </section>
 
-  <section id="contact">
-    <div class="contact">
-      <h2> Any questions?</h2>
-      <p>You can reach out to me, with one condition: <strong>read this whole website first.</strong> I won’t answer anything that is already covered here, and I won’t answer questions from anyone who hasn’t read it all, including the FAQ below that should cover most details.</p>
-      <label><input type="checkbox" id="read"><span>I’ve read the whole website and my question isn’t answered on it.</span></label>
-      <div id="reveal">Reach me by email at <span class="email">mariana.8080@hotmail.com</span><br>Or call or text me at <span class="email">(438)346-5218</span></div>
-    </div>
-  </section>
-  
-  <section id="faq">
+  <section id="faq" data-view="faq">
     <h2>FAQ</h2>
     <details><summary>When do I need to RSVP and pay?</summary><p>By December 8. Send $175 by e-transfer, then confirm on Partiful.</p></details>
     <details><summary>What does the $175 cover?</summary><p>Your share of the chalet for both nights (Dec 31 to Jan 2). Food and drinks are organized separately.</p></details>
@@ -181,10 +230,9 @@ footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fra
     <details><summary>What should I bring?</summary><p>Warm layers, boots, slippers, a swimsuit for the hot tub, toiletries, a phone charger, and games or a playlist. Check the Airbnb listing for what bedding and towels are provided.</p></details>
     <details><summary>How do I get there, and is there parking?</summary><p>The chalet is in La Minerve, in the Laurentians. See the Airbnb listing for details. Carpooling is encouraged, and winter tires are a must. We should have enough cars to accomodate transportation for everyone.</p></details>
     <details><summary>Can we go on the lake?</summary><p>Lake access is across the road, and you have to cross the road to reach it. In winter, check ice conditions yourself. Nobody goes on the ice without being sure it is safe.</p></details>
-    <details><summary>Are there house rules?</summary><p>Respect quiet hours, keep the place tidy, and no smoking indoors. No smoking in the jacuzzi either, so cigarette ashes don’t end up in the water. Everyone helps clean before check out, and fire pit use follows weather and local fire restrictions.</p></details>
+    <details><summary>Are there house rules?</summary><p>Yes, check out the House rules tab for the full list.</p></details>
     <details><summary>Should I drink and drive?</summary><p>No. You’re staying overnight, so there’s no reason to. Plan a designated driver for any outings.</p></details>
   </section>
-  
 </main>
 
 <footer>See you at midnight. Happy New Year ✦</footer>
@@ -193,10 +241,16 @@ footer{padding:64px 0 54px;color:var(--muted);text-align:center;font-family:"Fra
 (function(){
   var s=document.getElementById('snow');
   for(var i=0;i<38;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDuration=(7+Math.random()*9)+'s';d.style.animationDelay=(-Math.random()*12)+'s';d.style.width=d.style.height=(2+Math.random()*4)+'px';s.appendChild(d)}
-  var c=document.getElementById('count'),t=new Date(2026,11,31,17,0,0);
+  var c=document.getElementById('count'),t=new Date(2026,11,31,16,0,0);
   function u(){var n=t-new Date();if(n<=0){c.textContent='The chalet is open. Happy New Year!';return}
     var dd=Math.floor(n/864e5);c.textContent=dd+(dd===1?' day':' days')+' until check in'}
   u();
+  var tabs=['home','chalet','menu','rules','faq'],links=document.querySelectorAll('#tabs a'),views=document.querySelectorAll('[data-view]');
+  function show(){var h=(location.hash||'#home').slice(1),t=(h==='rsvp'||h==='contact')?'home':h;if(tabs.indexOf(t)<0){t='home';h='home'}
+    views.forEach(function(e){e.hidden=e.getAttribute('data-view')!==t});
+    links.forEach(function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    var x=(h==='rsvp'||h==='contact')?document.getElementById(h):null;if(x)x.scrollIntoView();else window.scrollTo(0,0)}
+  window.addEventListener('hashchange',show);show();
   var r=document.getElementById('read'),v=document.getElementById('reveal');
   r.addEventListener('change',function(){v.classList.toggle('on',r.checked)});
 })();
